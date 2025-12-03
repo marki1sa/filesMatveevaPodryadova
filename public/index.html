@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Node.js File Upload</title>
+    <meta charset="utf-8" />
+    <style>
+        body { font-family: Arial; max-width: 500px; margin: 50px auto; }
+        .message { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <h1>Загрузка файла в базу данных</h1>
+    
+    <div id="message"></div>
+    
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <label>Выберите файл:</label><br>
+        <input type="file" name="filedata" required /><br><br>
+        <label>Описание (опционально):</label><br>
+        <input type="text" name="description" /><br><br>
+        <input type="submit" value="Загрузить" />
+    </form>
+    
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const status = urlParams.get('status');
+        const msg = urlParams.get('message');
+        
+        if (status && msg) {
+            const div = document.getElementById('message');
+            div.className = `message ${status}`;
+            div.textContent = decodeURIComponent(msg);
+            
+            setTimeout(() => {
+                window.history.replaceState({}, document.title, window.location.pathname);
+                div.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
